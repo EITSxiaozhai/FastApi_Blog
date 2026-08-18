@@ -42,8 +42,53 @@
               </template>
             </el-autocomplete>
           </el-card>
+          
 
-          <!-- 分类导航 -->
+          <!-- 在线工具卡片 -->
+          <el-card class="sidebar-card api-card">
+            <template #header>
+              <div class="card-header">
+                <el-icon><Link /></el-icon>
+                <span>在线工具</span>
+              </div>
+            </template>
+            <div class="api-list">
+              <div class="api-info">
+                <div class="api-icon">
+                  <el-icon size="32" color="#409eff"><Picture /></el-icon>
+                </div>
+                <div class="api-desc">
+                  <h4>Bing壁纸API</h4>
+                  <p>获取必应每日精美壁纸，支持随机获取</p>
+                  <div class="api-link">
+                    <el-button type="primary" size="small" @click.stop="goToWallpaperAPI">
+                      <el-icon><Link /></el-icon>
+                      查看API文档
+                    </el-button>
+                  </div>
+                </div>
+              </div>
+              <el-divider class="api-divider" />
+              <div class="api-info">
+                <div class="api-icon">
+                  <el-icon size="32" color="#409eff"><Cpu /></el-icon>
+                </div>
+                <div class="api-desc">
+                  <h4>KubeNeat</h4>
+                  <p>在线 kubectl-neat YAML 清理，去掉冗余字段</p>
+                  <div class="api-link">
+                    <el-button type="primary" size="small" @click.stop="goToKubeNeat">
+                      <el-icon><Link /></el-icon>
+                      访问工具
+                    </el-button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </el-card>
+
+
+          <!-- 分类导航
           <el-card class="sidebar-card">
             <template #header>
               <div class="card-header">
@@ -58,10 +103,10 @@
                 <el-badge :value="category.count" class="category-badge" />
               </div>
             </div>
-          </el-card>
+          </el-card> -->
 
           <!-- 标签云 -->
-          <el-card class="sidebar-card">
+          <!-- <el-card class="sidebar-card">
             <template #header>
               <div class="card-header">
                 <el-icon><Collection /></el-icon>
@@ -78,9 +123,9 @@
                 {{ tag.name }} ({{ tag.count }})
               </el-tag>
             </div>
-          </el-card>
+          </el-card> -->
 
-          <!-- 最新文章 -->
+          <!-- 最新文章
           <el-card class="sidebar-card">
             <template #header>
               <div class="card-header">
@@ -95,7 +140,7 @@
                 <div class="recent-date">{{ formatDate(article.createdAt) }}</div>
               </div>
             </div>
-          </el-card>
+          </el-card> -->
         </aside>
 
         <!-- 中间主内容区域 -->
@@ -238,35 +283,6 @@
             </div>
           </el-card>
 
-          <!-- API服务卡片 -->
-          <el-card class="sidebar-card api-card" @click="goToWallpaperAPI">
-            <template #header>
-              <div class="card-header">
-                <el-icon><Picture /></el-icon>
-                <span>壁纸API服务</span>
-              </div>
-            </template>
-            <div class="api-info">
-              <div class="api-icon">
-                <el-icon size="40" color="#409eff"><Picture /></el-icon>
-              </div>
-              <div class="api-desc">
-                <h4>Bing壁纸API</h4>
-                <p>获取必应每日精美壁纸，支持随机获取</p>
-                <div class="api-features">
-                  <el-tag size="small" type="success">免费使用</el-tag>
-                  <el-tag size="small" type="warning">每日更新</el-tag>
-                  <el-tag size="small" type="info">高清壁纸</el-tag>
-                </div>
-                <div class="api-link">
-                  <el-button type="primary" size="small" @click.stop="goToWallpaperAPI">
-                    <el-icon><Link /></el-icon>
-                    查看API文档
-                  </el-button>
-                </div>
-              </div>
-            </div>
-          </el-card>
 
           <!-- 个人信息卡片 -->
           <el-card class="sidebar-card">
@@ -326,7 +342,7 @@ import { ElMessage } from 'element-plus'
 import { 
   ArrowDown, View, User, Document, Search, Calendar, Collection, Clock,
   DataAnalysis, TrendCharts, Monitor, Avatar, Message, ChatDotRound, Star,
-  Picture, Link
+  Picture, Link, Cpu
 } from '@element-plus/icons-vue'
 // 导入API函数
 import { fetchBlogStats, searchBlogs as apiSearchBlogs } from '@/api/vikeBlogs'
@@ -606,6 +622,11 @@ const goToArticle = (id) => {
 // 跳转到壁纸API页面
 const goToWallpaperAPI = () => {
   window.location.href = '/api/bing-wallpaper'
+}
+
+// 跳转到 KubeNeat 工具站
+const goToKubeNeat = () => {
+  window.open('https://tools.exploit-db.xyz/kubeneat', '_blank', 'noopener,noreferrer')
 }
 
 // 文章封面兜底图（使用本地静态资源，避免外链不可用）
@@ -1279,7 +1300,6 @@ onBeforeUnmount(() => {
 
 /* API卡片样式 */
 .api-card {
-  cursor: pointer;
   transition: all 0.3s ease;
 }
 
@@ -1293,11 +1313,20 @@ onBeforeUnmount(() => {
   color: inherit;
 }
 
+.api-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.api-divider {
+  margin: 4px 0;
+}
+
 .api-info {
   display: flex;
   align-items: center;
   gap: 15px;
-  padding: 10px 0;
+  padding: 6px 0;
 }
 
 .api-icon {
