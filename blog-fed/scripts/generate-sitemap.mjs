@@ -5,23 +5,8 @@ import path from 'node:path'
 const SITE_URL = normalizeBaseUrl(process.env.BLOG_SITE_URL || 'https://blog.exploit-db.xyz')
 const API_BASE_URL = normalizeBaseUrl(process.env.BLOG_API_BASE_URL || 'https://blogapi-traefik.exploit-db.xyz/api')
 const PAGE_SIZE = Number(process.env.SITEMAP_PAGE_SIZE || 20)
-const API_SECRET_HEADER_NAME = process.env.SITEMAP_API_SECRET_HEADER_NAME
-const API_SECRET_HEADER_VALUE = process.env.SITEMAP_API_SECRET_HEADER_VALUE
-
-
-console.log(
-  'API_SECRET_HEADER_NAME:',
-  API_SECRET_HEADER_NAME
-    ? `${API_SECRET_HEADER_NAME.slice(0, 6)}...`
-    : '(undefined)'
-)
-
-console.log(
-  'API_SECRET_HEADER_VALUE:',
-  API_SECRET_HEADER_VALUE
-    ? `${API_SECRET_HEADER_VALUE.slice(0, 6)}...`
-    : '(undefined)'
-)
+const BLOG_API_SECRET_HEADER = process.env.BLOG_API_SECRET_HEADER
+const BLOG_API_SECRET = process.env.BLOG_API_SECRET
 
 const staticPages = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
@@ -55,8 +40,8 @@ async function fetchJson(url) {
     accept: 'application/json',
   }
 
-  if (API_SECRET_HEADER_NAME && API_SECRET_HEADER_VALUE) {
-    headers[API_SECRET_HEADER_NAME] = API_SECRET_HEADER_VALUE
+  if (BLOG_API_SECRET_HEADER && BLOG_API_SECRET) {
+    headers[BLOG_API_SECRET_HEADER] = BLOG_API_SECRET
   }
 
   const response = await fetch(url, {

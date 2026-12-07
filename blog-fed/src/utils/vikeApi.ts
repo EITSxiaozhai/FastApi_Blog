@@ -27,9 +27,13 @@ const vikeApi = axios.create({
 // 请求拦截器
 vikeApi.interceptors.request.use(
   config => {
-    // 在服务器端添加必要的headers
-    if (typeof window === 'undefined') {
-      config.headers['User-Agent'] = 'Vike-Blog-SSR/1.0'
+    // 仅服务端携带密钥，供 Cloudflare 识别 SSR 请求。不要用 VITE_ 前缀，避免打进浏览器包。
+    if (typeof window === 'undefined' && typeof process !== 'undefined') {
+      const headerName = process.env.BLOG_API_SECRET_HEADER
+      const apiSecret = process.env.BLOG_API_SECRET
+      if (headerName && apiSecret) {
+        config.headers[headerName] = apiSecret
+      }
     }
     
     // 如果有token，添加到请求头
